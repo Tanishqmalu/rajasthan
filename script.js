@@ -192,6 +192,7 @@
   let printClosedDetails = [];
 
   const preparePrint = () => {
+    if (printClosedDetails.length > 0) return;
     printClosedDetails = [...document.querySelectorAll('.day-details:not([open])')];
     printClosedDetails.forEach((details) => { details.open = true; });
   };
