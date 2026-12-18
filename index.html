@@ -477,7 +477,50 @@
             <span data-gallery-total aria-live="polite"></span>
           </div>
         </div>
-        <div class="memory-days" data-gallery-days></div>
+
+        <div class="memory-explorer">
+          <aside class="memory-map-panel reveal" aria-label="Rajasthan trip photo route">
+            <header class="memory-map-head">
+              <div><span>Photo route</span><strong data-map-current>Choose a day</strong></div>
+              <p>Tap a numbered stop</p>
+            </header>
+
+            <div class="memory-map-canvas">
+              <img class="rajasthan-outline" src="assets/map/rajasthan-outline.svg" alt="Outline map of Rajasthan">
+              <svg class="memory-route" viewBox="0 0 520 600" aria-hidden="true">
+                <path class="memory-route-shadow" d="M214 321 C178 301 136 278 100 278 C108 289 118 297 130 300 C159 309 189 317 214 321 C224 352 240 390 251 410 C283 371 327 311 362 285 C360 269 351 251 333 240 C344 266 365 292 390 312 C399 322 408 335 416 348"/>
+                <path class="memory-route-dots" d="M214 321 C178 301 136 278 100 278 C108 289 118 297 130 300 C159 309 189 317 214 321 C224 352 240 390 251 410 C283 371 327 311 362 285 C360 269 351 251 333 240 C344 266 365 292 390 312 C399 322 408 335 416 348"/>
+                <circle class="memory-route-start" cx="214" cy="321" r="5"/>
+              </svg>
+
+              <span class="map-city-label map-city-jaisalmer">Jaisalmer</span>
+              <span class="map-city-label map-city-jodhpur">Jodhpur</span>
+              <span class="map-city-label map-city-udaipur">Udaipur</span>
+              <span class="map-city-label map-city-jaipur">Jaipur</span>
+              <span class="map-city-label map-city-khatu">Khatu</span>
+
+              <button class="map-stop" type="button" style="--map-x:19%;--map-y:46%;" data-map-date="2026-12-19" aria-label="Day 1, 19 December" disabled><span>1</span><small>19 Dec</small></button>
+              <button class="map-stop" type="button" style="--map-x:25%;--map-y:50%;" data-map-date="2026-12-20" aria-label="Day 2, 20 December" disabled><span>2</span><small>20 Dec</small></button>
+              <button class="map-stop" type="button" style="--map-x:41%;--map-y:53.5%;" data-map-date="2026-12-21" aria-label="Day 3, 21 December" disabled><span>3</span><small>21 Dec</small></button>
+              <button class="map-stop" type="button" style="--map-x:48%;--map-y:68.3%;" data-map-date="2026-12-22" aria-label="Day 4, 22 December" disabled><span>4</span><small>22 Dec</small></button>
+              <button class="map-stop" type="button" style="--map-x:69.7%;--map-y:47.5%;" data-map-date="2026-12-23" aria-label="Day 5, 23 December" disabled><span>5</span><small>23 Dec</small></button>
+              <button class="map-stop" type="button" style="--map-x:64%;--map-y:40%;" data-map-date="2026-12-24" aria-label="Day 6, 24 December" disabled><span>6</span><small>24 Dec</small></button>
+              <button class="map-stop" type="button" style="--map-x:75%;--map-y:52%;" data-map-date="2026-12-25" aria-label="Day 7, 25 December" disabled><span>7</span><small>25 Dec</small></button>
+              <button class="map-stop" type="button" style="--map-x:80%;--map-y:58%;" data-map-date="2026-12-26" aria-label="Day 8, 26 December" disabled><span>8</span><small>26 Dec</small></button>
+            </div>
+
+            <footer class="memory-map-footer">
+              <span><i></i> Photos available</span>
+              <span class="route-schematic">Schematic route</span>
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>
+            </footer>
+          </aside>
+
+          <div class="memory-album" data-memory-album>
+            <div class="memory-album-label"><span>Selected album</span><p>Choose any glowing stop on the map.</p></div>
+            <div class="memory-days" data-gallery-days></div>
+          </div>
+        </div>
       </div>
     </section>
 

@@ -1446,6 +1446,342 @@ button {
   display: none;
 }
 
+/* Interactive Rajasthan photo route */
+.memory-explorer {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(390px, .9fr) minmax(0, 1.1fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 76px;
+}
+
+.memory-map-panel {
+  position: sticky;
+  top: 96px;
+  padding: 22px;
+  background: var(--forest-deep);
+  border: 1px solid rgba(255,255,255,.19);
+  border-radius: 26px;
+  box-shadow: 0 30px 70px rgba(60,25,15,.24);
+  overflow: hidden;
+}
+
+.memory-map-panel::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  opacity: .08;
+  background-image: radial-gradient(circle, white 1px, transparent 1.5px);
+  background-size: 18px 18px;
+  pointer-events: none;
+}
+
+.memory-map-head,
+.memory-map-canvas,
+.memory-map-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.memory-map-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 2px 2px 17px;
+  border-bottom: 1px solid rgba(255,255,255,.14);
+}
+
+.memory-map-head > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.memory-map-head span,
+.memory-map-head p,
+.memory-album-label span {
+  color: #f3d4a4;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.memory-map-head strong {
+  margin-top: 3px;
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.memory-map-head p {
+  margin: 0;
+  color: rgba(255,255,255,.45);
+}
+
+.memory-map-canvas {
+  width: min(100%, 540px);
+  aspect-ratio: 520 / 600;
+  margin: 5px auto;
+}
+
+.rajasthan-outline,
+.memory-route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rajasthan-outline {
+  object-fit: contain;
+}
+
+.memory-route {
+  overflow: visible;
+}
+
+.memory-route-shadow,
+.memory-route-dots {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.memory-route-shadow {
+  stroke: rgba(7,23,18,.75);
+  stroke-width: 9;
+}
+
+.memory-route-dots {
+  stroke: #f5c878;
+  stroke-width: 4;
+  stroke-dasharray: 1 13;
+  animation: route-drift 16s linear infinite;
+}
+
+.memory-route-start {
+  fill: #f5c878;
+  stroke: var(--forest-deep);
+  stroke-width: 4;
+}
+
+.map-city-label {
+  position: absolute;
+  z-index: 2;
+  color: rgba(255,255,255,.48);
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: .03em;
+  pointer-events: none;
+}
+
+.map-city-jaisalmer { top: 39%; left: 8%; }
+.map-city-jodhpur { top: 57%; left: 40%; }
+.map-city-udaipur { top: 73%; left: 48%; }
+.map-city-jaipur { top: 42%; left: 73%; }
+.map-city-khatu { top: 34%; left: 60%; }
+
+.map-stop {
+  position: absolute;
+  top: var(--map-y);
+  left: var(--map-x);
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  aspect-ratio: 1;
+  padding: 0;
+  color: rgba(255,255,255,.55);
+  background: rgba(17,47,38,.88);
+  border: 1px solid rgba(255,255,255,.32);
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease, scale 180ms ease;
+}
+
+.map-stop span {
+  font-family: var(--display);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.map-stop small {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 50%;
+  min-width: max-content;
+  padding: 4px 7px;
+  color: var(--forest-deep);
+  background: #f6ddb3;
+  border-radius: 99px;
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -3px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.map-stop:disabled {
+  cursor: default;
+  opacity: .36;
+  box-shadow: none;
+}
+
+.map-stop.has-photos {
+  color: var(--forest-deep);
+  background: #f2d29c;
+  border-color: #fff2dc;
+}
+
+.map-stop.has-photos::after {
+  position: absolute;
+  inset: -6px;
+  content: "";
+  border: 1px solid rgba(245,200,120,.7);
+  border-radius: 50%;
+  animation: map-pulse 2.4s ease-out infinite;
+}
+
+.map-stop.has-photos:hover,
+.map-stop.has-photos:focus-visible,
+.map-stop.is-active {
+  color: var(--white);
+  background: var(--terracotta);
+  border-color: var(--white);
+  scale: 1.12;
+}
+
+.map-stop.has-photos:hover small,
+.map-stop.has-photos:focus-visible small,
+.map-stop.is-active small {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.map-stop.is-active::after {
+  animation: none;
+  border-color: rgba(255,255,255,.7);
+}
+
+.memory-map-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 16px 2px 2px;
+  color: rgba(255,255,255,.48);
+  border-top: 1px solid rgba(255,255,255,.14);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.memory-map-footer span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.memory-map-footer i {
+  width: 8px;
+  aspect-ratio: 1;
+  background: #f2d29c;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(242,210,156,.18);
+}
+
+.memory-map-footer a {
+  margin-left: auto;
+  color: rgba(255,255,255,.48);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.memory-album {
+  min-width: 0;
+  min-height: 680px;
+  padding: 30px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.19);
+  border-radius: 26px;
+  scroll-margin-top: 82px;
+}
+
+.memory-album-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+
+.memory-album-label p {
+  margin: 0;
+  color: rgba(255,255,255,.58);
+  font-size: 11px;
+  text-align: right;
+}
+
+.memory-days {
+  display: block;
+  min-width: 0;
+  margin-top: 0;
+}
+
+.memory-day {
+  padding-top: 27px;
+  border-top: 0;
+}
+
+.memory-day.is-active {
+  animation: album-in 420ms ease both;
+}
+
+.memory-day-head h3 {
+  font-size: clamp(28px, 3vw, 41px);
+}
+
+.memory-grid {
+  grid-auto-rows: 170px;
+}
+
+.memory-photo {
+  grid-column: span 6;
+}
+
+.memory-photo-wide,
+.memory-photo-solo {
+  grid-column: 1 / -1;
+}
+
+.memory-photo-pair,
+.memory-photo-solo {
+  grid-row: span 3;
+}
+
+@keyframes route-drift {
+  to { stroke-dashoffset: -140; }
+}
+
+@keyframes map-pulse {
+  0% { opacity: .9; scale: .8; }
+  75%, 100% { opacity: 0; scale: 1.45; }
+}
+
+@keyframes album-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 /* Full-screen trip photo */
 .photo-dialog {
   width: min(1180px, calc(100vw - 32px));
@@ -2331,6 +2667,23 @@ button {
     margin-top: 26px;
   }
 
+  .memory-explorer {
+    grid-template-columns: 1fr;
+  }
+
+  .memory-map-panel {
+    position: relative;
+    top: auto;
+  }
+
+  .memory-map-canvas {
+    max-width: 560px;
+  }
+
+  .memory-album {
+    min-height: 0;
+  }
+
   .filter-bar {
     top: 74px;
     margin-inline: 0;
@@ -2451,9 +2804,74 @@ button {
     font-size: 46px;
   }
 
+  .memory-explorer {
+    gap: 14px;
+    margin-top: 52px;
+  }
+
+  .memory-map-panel,
+  .memory-album {
+    padding: 14px;
+    border-radius: 19px;
+  }
+
+  .memory-map-head {
+    padding: 2px 2px 12px;
+  }
+
+  .memory-map-head strong {
+    font-size: 17px;
+  }
+
+  .memory-map-head > p,
+  .route-schematic {
+    display: none;
+  }
+
+  .memory-map-canvas {
+    width: calc(100% + 8px);
+    margin-left: -4px;
+  }
+
+  .map-city-label {
+    font-size: 10px;
+  }
+
+  .map-stop {
+    width: 31px;
+  }
+
+  .map-stop span {
+    font-size: 13px;
+  }
+
+  .map-stop small {
+    top: calc(100% + 5px);
+  }
+
+  .memory-map-footer {
+    gap: 8px;
+    font-size: 7px;
+  }
+
+  .memory-map-footer a {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .memory-album-label {
+    display: block;
+    padding: 3px 2px 14px;
+  }
+
+  .memory-album-label p {
+    margin-top: 5px;
+    text-align: left;
+  }
+
   .memory-days {
-    gap: 55px;
-    margin-top: 56px;
+    display: block;
+    margin-top: 0;
   }
 
   .memory-day-head {

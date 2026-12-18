@@ -160,6 +160,10 @@
   const galleryDays = document.querySelector('[data-gallery-days]');
   const galleryTotal = document.querySelector('[data-gallery-total]');
   const galleryNav = document.querySelector('[data-gallery-nav]');
+  const mapStops = [...document.querySelectorAll('[data-map-date]')];
+  const mapCurrent = document.querySelector('[data-map-current]');
+  const memoryAlbum = document.querySelector('[data-memory-album]');
+  const memoryAlbumHint = memoryAlbum?.querySelector('.memory-album-label p');
   const photoDialog = document.querySelector('[data-photo-dialog]');
   const photoDialogImage = document.querySelector('[data-photo-image]');
   const photoDialogCaption = document.querySelector('[data-photo-caption]');
@@ -330,17 +334,66 @@
     updatePhotoDialog();
   };
 
+  const selectPhotoDay = (date, scrollToAlbum = false) => {
+    const selectedDay = tripDayByDate.get(date);
+    if (!selectedDay || !galleryDays) return;
+
+    let selectedArticle = null;
+    galleryDays.querySelectorAll('.memory-day').forEach((article) => {
+      const active = article.dataset.photoDate === date;
+      article.hidden = !active;
+      article.classList.toggle('is-active', active);
+      if (active) selectedArticle = article;
+    });
+
+    mapStops.forEach((stop) => {
+      const active = stop.dataset.mapDate === date;
+      stop.classList.toggle('is-active', active);
+      stop.setAttribute('aria-pressed', String(active));
+    });
+
+    if (mapCurrent) mapCurrent.textContent = `Day ${Number(selectedDay.number)} · ${selectedDay.label}`;
+    if (memoryAlbumHint && selectedArticle) {
+      const count = Number(selectedArticle.dataset.photoCount || 0);
+      memoryAlbumHint.textContent = `${count} ${count === 1 ? 'photograph' : 'photographs'} from ${selectedDay.place}`;
+    }
+
+    if (scrollToAlbum && window.matchMedia('(max-width: 860px)').matches) {
+      memoryAlbum?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+  };
+
+  mapStops.forEach((stop) => {
+    stop.addEventListener('click', () => selectPhotoDay(stop.dataset.mapDate, true));
+  });
+
   const renderTripGallery = (photos) => {
     if (!gallery || !galleryDays || !galleryTotal || !galleryNav || photos.length === 0) return;
     const grouped = new Map(tripPhotoDays.map((day) => [day.date, []]));
     photos.forEach((photo) => grouped.get(photo.date)?.push(photo));
     tripPhotos = [];
+    galleryDays.replaceChildren();
+
+    mapStops.forEach((stop) => {
+      const count = grouped.get(stop.dataset.mapDate)?.length || 0;
+      stop.disabled = count === 0;
+      stop.classList.toggle('has-photos', count > 0);
+      stop.setAttribute('aria-pressed', 'false');
+      const day = tripDayByDate.get(stop.dataset.mapDate);
+      if (day) stop.setAttribute('aria-label', `Day ${Number(day.number)}, ${day.label}, ${count} ${count === 1 ? 'photo' : 'photos'}`);
+    });
+
+    let firstAvailableDate = '';
 
     tripPhotoDays.forEach((day) => {
       const dayPhotos = grouped.get(day.date) || [];
       if (dayPhotos.length === 0) return;
 
+      if (!firstAvailableDate) firstAvailableDate = day.date;
       const article = makeElement('article', 'memory-day');
+      article.dataset.photoDate = day.date;
+      article.dataset.photoCount = String(dayPhotos.length);
+      article.hidden = true;
       const heading = makeElement('header', 'memory-day-head');
       const headingCopy = makeElement('div');
       headingCopy.append(
@@ -381,7 +434,9 @@
     });
 
     galleryTotal.textContent = `${tripPhotos.length} ${tripPhotos.length === 1 ? 'photograph' : 'photographs'} collected`;
+    if (firstAvailableDate) selectPhotoDay(firstAvailableDate);
     gallery.hidden = false;
+    gallery.classList.add('has-route');
     galleryNav.hidden = false;
   };
 

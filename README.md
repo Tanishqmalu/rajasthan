@@ -19,6 +19,7 @@ This refreshes `assets/trip-photos/photos.js`; reload `index.html` if it is alre
 - Eight-day itinerary from the supplied tour PDF
 - Confirmed hotels and meal plans from the booking voucher
 - Destination filters and device-local activity checklists
+- Interactive Rajasthan photo-route map with dotted timeline and date markers
 - Responsive phone, tablet and desktop layouts
 - Print styling for saving the itinerary as a PDF
 - Locally stored, optimized destination photography
@@ -53,5 +54,6 @@ Standard `owner.github.io` URLs are detected automatically. If the site uses a c
 - `scripts/build_photo_manifest.py` — scans dated folders for local previews
 - `refresh-gallery.command` — refreshes local photos and opens the website on macOS
 - `assets/images/` — optimized design photography
+- `assets/map/rajasthan-outline.svg` — simplified OpenStreetMap-derived Rajasthan outline
 - `assets/trip-photos/photos.js` — generated local photo list
 - `assets/trip-photos/YYYY-MM-DD/` — dated folders for photos uploaded during the trip
