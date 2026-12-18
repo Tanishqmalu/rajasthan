@@ -75,6 +75,104 @@
   const revealItems = document.querySelectorAll('.reveal:not(.is-visible)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Tarusi's birthday countdown and 22 December celebration mode (India time).
+  const birthdaySection = document.querySelector('[data-birthday-section]');
+  const birthdayTitle = document.querySelector('[data-birthday-title]');
+  const birthdayNote = document.querySelector('[data-birthday-note]');
+  const birthdayStatus = document.querySelector('[data-birthday-status]');
+  const birthdayDayWord = document.querySelector('[data-birthday-day-word]');
+  const birthdayDayNote = document.querySelector('[data-birthday-day-note]');
+  const birthdayNumbers = {
+    days: document.querySelector('[data-birthday-days]'),
+    hours: document.querySelector('[data-birthday-hours]'),
+    minutes: document.querySelector('[data-birthday-minutes]'),
+    seconds: document.querySelector('[data-birthday-seconds]')
+  };
+  const birthdayStart = new Date('2026-12-22T00:00:00+05:30').getTime();
+  const birthdayEnd = new Date('2026-12-23T00:00:00+05:30').getTime();
+  const birthdayPreview = new URLSearchParams(window.location.search).get('birthday-preview') === '1';
+  let birthdayConfettiStarted = false;
+  let birthdayStatusMinute = '';
+
+  const setBirthdaySectionState = (state) => {
+    birthdaySection?.classList.remove('is-counting', 'is-birthday', 'is-past');
+    birthdaySection?.classList.add(state);
+  };
+
+  const launchBirthdayConfetti = () => {
+    if (birthdayConfettiStarted || reducedMotion) return;
+    birthdayConfettiStarted = true;
+    const layer = document.createElement('div');
+    layer.className = 'birthday-confetti';
+    layer.setAttribute('aria-hidden', 'true');
+    const colors = ['#f6c0cd', '#f7d69d', '#fff4de', '#d97791', '#ffffff'];
+
+    for (let index = 0; index < 30; index += 1) {
+      const piece = document.createElement('span');
+      const isHeart = index % 6 === 0;
+      piece.className = isHeart ? 'confetti-piece confetti-heart' : 'confetti-piece';
+      if (isHeart) piece.textContent = '♥';
+      piece.style.setProperty('--confetti-x', `${(index * 37) % 101}vw`);
+      piece.style.setProperty('--confetti-delay', `${(index % 10) * 0.12}s`);
+      piece.style.setProperty('--confetti-duration', `${5.2 + (index % 7) * 0.45}s`);
+      piece.style.setProperty('--confetti-drift', `${-65 + (index % 9) * 16}px`);
+      piece.style.setProperty('--confetti-rotation', `${180 + (index % 8) * 55}deg`);
+      piece.style.setProperty('--confetti-color', colors[index % colors.length]);
+      layer.append(piece);
+    }
+
+    body.append(layer);
+    window.setTimeout(() => layer.remove(), 9500);
+  };
+
+  const updateBirthdayCountdown = () => {
+    if (!birthdaySection || !birthdayTitle || !birthdayNote) return;
+    const now = Date.now();
+    const birthdayIsToday = birthdayPreview || (now >= birthdayStart && now < birthdayEnd);
+    body.classList.toggle('birthday-mode', birthdayIsToday);
+    body.classList.toggle('birthday-preview', birthdayPreview);
+
+    if (birthdayIsToday) {
+      setBirthdaySectionState('is-birthday');
+      birthdayTitle.textContent = 'Happy Birthday, Tarusi!';
+      birthdayNote.textContent = 'May this Udaipur morning begin a year full of beautiful places, loud laughter and us.';
+      if (birthdayDayWord) birthdayDayWord.textContent = 'Today';
+      if (birthdayDayNote) birthdayDayNote.textContent = 'Her day, in the City of Lakes ♥';
+      if (birthdayStatus) birthdayStatus.textContent = 'Happy Birthday, Tarusi!';
+      launchBirthdayConfetti();
+      return;
+    }
+
+    if (now < birthdayStart) {
+      setBirthdaySectionState('is-counting');
+      const remaining = birthdayStart - now;
+      const days = Math.floor(remaining / oneDay);
+      const hours = Math.floor((remaining % oneDay) / (60 * 60 * 1000));
+      const minutes = Math.floor((remaining % (60 * 60 * 1000)) / (60 * 1000));
+      const seconds = Math.floor((remaining % (60 * 1000)) / 1000);
+      const values = { days, hours, minutes, seconds };
+      Object.entries(values).forEach(([key, value]) => {
+        if (birthdayNumbers[key]) birthdayNumbers[key].textContent = String(value).padStart(2, '0');
+      });
+      const minuteKey = `${days}-${hours}-${minutes}`;
+      if (birthdayStatus && minuteKey !== birthdayStatusMinute) {
+        birthdayStatusMinute = minuteKey;
+        birthdayStatus.textContent = `${days} days, ${hours} hours and ${minutes} minutes until Tarusi's birthday.`;
+      }
+      return;
+    }
+
+    setBirthdaySectionState('is-past');
+    birthdayTitle.textContent = 'A birthday to remember';
+    birthdayNote.textContent = 'Udaipur · 22 December 2026 · One lovely chapter of this journey.';
+    if (birthdayDayWord) birthdayDayWord.textContent = 'Celebrated';
+    if (birthdayDayNote) birthdayDayNote.textContent = 'Birthday memories, safely collected ♥';
+    if (birthdayStatus) birthdayStatus.textContent = 'Tarusi’s birthday was celebrated on 22 December 2026.';
+  };
+
+  updateBirthdayCountdown();
+  window.setInterval(updateBirthdayCountdown, 1000);
+
   if (!('IntersectionObserver' in window) || reducedMotion) {
     revealItems.forEach((item) => item.classList.add('is-visible'));
   } else {

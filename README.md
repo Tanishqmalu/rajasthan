@@ -20,12 +20,23 @@ This refreshes `assets/trip-photos/photos.js`; reload `index.html` if it is alre
 - Confirmed hotels and meal plans from the booking voucher
 - Destination filters and device-local activity checklists
 - Interactive Rajasthan photo-route map with dotted timeline and date markers
+- IST birthday countdown with an automatic Tarusi celebration theme on 22 December
 - Responsive phone, tablet and desktop layouts
 - Print styling for saving the itinerary as a PDF
 - Locally stored, optimized destination photography
 - Visible Wikimedia Commons photo credits and license links
 
-Private booking references, customer details and agency contact information are intentionally omitted.
+Private booking references, full customer details and agency contact information are intentionally omitted. The public page includes only the requested first-name and birthday personalization for Tarusi.
+
+## Preview the birthday theme
+
+The countdown uses India Standard Time and switches automatically at midnight on 22 December 2026. To preview the birthday-day colours, greeting and confetti before then, open:
+
+```text
+index.html?birthday-preview=1
+```
+
+The confetti animation is skipped when the device requests reduced motion.
 
 ## Add trip photos from GitHub
 

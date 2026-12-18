@@ -47,6 +47,11 @@
 
       <div class="hero-content page-shell">
         <div class="hero-copy reveal is-visible">
+          <div class="birthday-hero-message" data-birthday-hero>
+            <span aria-hidden="true">♥</span>
+            <strong>Happy Birthday, Tarusi!</strong>
+            <small>22 December · Udaipur</small>
+          </div>
           <p class="eyebrow light">19–26 December 2026 · 8 days / 7 nights</p>
           <h1 id="hero-title">Eight days.<br><em>A thousand stories.</em></h1>
           <p class="hero-intro">A winter road journey through golden dunes, blue lanes, lake palaces and the rose-washed heart of Rajasthan.</p>
@@ -98,10 +103,35 @@
           <span class="countdown-value">—</span>
           <span class="countdown-label">until Rajasthan</span>
         </div>
-        <p>Two travellers · Private AC sedan · Five confirmed stays</p>
+        <p style="font-size:20px;"> · तो चालां घुमण राजस्थान · </p>
         <button class="photo-credit-trigger" type="button" data-credits-open>Photo credits</button>
       </div>
       <a class="scroll-cue" href="#overview" aria-label="Scroll to overview"><span></span></a>
+    </section>
+
+    <section class="birthday-moment" data-birthday-section aria-labelledby="birthday-title">
+      <div class="birthday-shell page-shell">
+        <div class="birthday-emblem" aria-hidden="true"><span>♥</span></div>
+        <div class="birthday-copy">
+          <p class="eyebrow">For Tarusi · 22 December</p>
+          <h2 id="birthday-title" data-birthday-title>Counting down to Tarusi’s birthday</h2>
+          <p data-birthday-note>A little celebration is waiting in the City of Lakes.</p>
+        </div>
+        <div class="birthday-clock" data-birthday-clock aria-hidden="true">
+          <div><strong data-birthday-days>00</strong><span>Days</span></div>
+          <i>:</i>
+          <div><strong data-birthday-hours>00</strong><span>Hours</span></div>
+          <i>:</i>
+          <div><strong data-birthday-minutes>00</strong><span>Minutes</span></div>
+          <i>:</i>
+          <div><strong data-birthday-seconds>00</strong><span>Seconds</span></div>
+        </div>
+        <div class="birthday-today" data-birthday-today aria-hidden="true">
+          <strong data-birthday-day-word>Today</strong>
+          <span data-birthday-day-note>Her day, in the City of Lakes ♥</span>
+        </div>
+        <p class="visually-hidden" data-birthday-status aria-live="polite"></p>
+      </div>
     </section>
 
     <section class="intro section" id="overview" aria-labelledby="overview-title">
@@ -304,9 +334,9 @@
                 <div><span>Afternoon</span><p>Gulab Bagh, Fateh Sagar Lake and the optional Under the Sun Aquarium.</p></div>
                 <div><span>Evening</span><p>Lake Pichola boat ride, then handicrafts and miniature paintings in the local markets.</p></div>
               </div>
-              <div class="planner-note"><strong>Small win</strong><p>Ask the hotel or driver to reconfirm the boat ride and Crystal Gallery opening before you leave in the morning.</p></div>
+              <div class="planner-note"><strong>Birthday day</strong><p>Keep the evening flexible for Tarusi’s candlelight dinner, cake and decoration. Reconfirm the Udaipur venue and coordinate it with the Lake Pichola boat timing.</p></div>
               <details class="day-details" data-day="4">
-                <summary><span>Open the day checklist</span><strong data-progress>0 / 7</strong></summary>
+                <summary><span>Open the day checklist</span><strong data-progress>0 / 8</strong></summary>
                 <div class="checklist">
                   <label><input type="checkbox" data-task="d4-saheliyon"><span>Saheliyon-ki-Bari</span></label>
                   <label><input type="checkbox" data-task="d4-palace"><span>City Palace</span></label>
@@ -315,9 +345,10 @@
                   <label><input type="checkbox" data-task="d4-fateh"><span>Fateh Sagar Lake</span></label>
                   <label><input type="checkbox" data-task="d4-pichola"><span>Lake Pichola boat ride</span></label>
                   <label><input type="checkbox" data-task="d4-market"><span>Udaipur local markets</span></label>
+                  <label><input type="checkbox" data-task="d4-birthday"><span>Tarusi’s birthday dinner, cake and decoration</span></label>
                 </div>
               </details>
-              <footer class="day-footer"><span>Sleep · Bhairavgarh Palace</span><span>Breakfast</span></footer>
+              <footer class="day-footer"><span>Sleep · Bhairavgarh Palace</span><span>Birthday day · setup to confirm</span></footer>
             </div>
           </article>
 
@@ -413,7 +444,7 @@
                 <div><span>Afternoon</span><p>City Palace and Museum, then Govind Dev Ji Temple.</p></div>
                 <div><span>Evening</span><p>Shop for jewellery, textiles, handicrafts and blue pottery, then enjoy the final night.</p></div>
               </div>
-              <div class="planner-note"><strong>Birthday detail</strong><p>The package includes a candlelight dinner, cake and decoration. Reconfirm the date, venue and setup time with the operator.</p></div>
+              <div class="planner-note"><strong>Package check</strong><p>Tarusi’s birthday is on 22 December in Udaipur, while the package text mentions dinner on Day 7. Confirm that the cake, decoration and candlelight setup will happen on Day 4 instead.</p></div>
               <details class="day-details" data-day="7">
                 <summary><span>Open the day checklist</span><strong data-progress>0 / 6</strong></summary>
                 <div class="checklist">
@@ -422,7 +453,7 @@
                   <label><input type="checkbox" data-task="d7-palace"><span>City Palace and Museum</span></label>
                   <label><input type="checkbox" data-task="d7-govind"><span>Govind Dev Ji Temple</span></label>
                   <label><input type="checkbox" data-task="d7-market"><span>Jaipur bazaars and souvenir shopping</span></label>
-                  <label><input type="checkbox" data-task="d7-birthday"><span>Birthday arrangement, once confirmed</span></label>
+                  <label><input type="checkbox" data-task="d7-dinner"><span>Confirm whether the package includes a Day 7 dinner</span></label>
                 </div>
               </details>
               <footer class="day-footer"><span>Sleep · Kurki Heritage</span><span>Breakfast · dinner to confirm</span></footer>
@@ -609,7 +640,7 @@
               <div class="essential-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.8 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z"/></svg>
               </div>
-              <div><h3>Reconfirm the dense days</h3><p>Ask for the Day 5 stop timings, the Day 6 Khatu-versus-forts priority and the birthday dinner date. The package text and hotel voucher differ slightly on dinner details.</p></div>
+              <div><h3>Reconfirm the dense days</h3><p>Ask for the Day 5 stop timings, the Day 6 Khatu-versus-forts priority and written confirmation that Tarusi’s birthday setup will happen in Udaipur on 22 December.</p></div>
             </article>
             <article class="essential-card reveal">
               <div class="essential-icon" aria-hidden="true">
