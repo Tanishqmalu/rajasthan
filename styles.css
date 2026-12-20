@@ -1725,14 +1725,6 @@ body.birthday-mode .brand-mark {
   overflow: hidden;
 }
 
-.memory-photo::after {
-  position: absolute;
-  inset: 45% 0 0;
-  content: "";
-  background: linear-gradient(0deg, rgba(7,22,17,.8), transparent);
-  pointer-events: none;
-}
-
 .memory-photo-wide {
   grid-column: span 8;
   grid-row: span 2;
@@ -1763,21 +1755,6 @@ body.birthday-mode .brand-mark {
 .memory-photo:focus-visible img {
   filter: saturate(1.08);
   transform: scale(1.035);
-}
-
-.memory-photo-caption {
-  position: absolute;
-  right: 16px;
-  bottom: 13px;
-  left: 16px;
-  z-index: 2;
-  color: var(--white);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .1em;
-  line-height: 1.4;
-  text-align: left;
-  text-transform: uppercase;
 }
 
 .memory-photo.is-unavailable {
@@ -3324,13 +3301,6 @@ body.birthday-mode .brand-mark {
   .memory-photo-pair {
     grid-column: span 1;
     grid-row: span 2;
-  }
-
-  .memory-photo-caption {
-    right: 11px;
-    bottom: 9px;
-    left: 11px;
-    font-size: 8px;
   }
 
   .photo-dialog {

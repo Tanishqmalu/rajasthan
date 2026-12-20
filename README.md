@@ -51,7 +51,7 @@ assets/trip-photos/2026-12-26/01-last-morning.jpg
 
 After the GitHub commit completes, refresh the site. It reads the public repository tree through GitHub's API, groups images by date and opens them in a full-screen gallery. The hosted site does not require a manual manifest update, JavaScript edit, API token or Pages rebuild for each upload.
 
-Supported formats: JPG, JPEG, PNG, WebP, GIF and AVIF. Convert HEIC images first. Numbered filename prefixes control display order, and the rest of the filename becomes the caption.
+Supported formats: JPG, JPEG, PNG, WebP, GIF and AVIF. Convert HEIC images first. Numbered filename prefixes control display order. Filenames are never shown on the website.
 
 Standard `owner.github.io` URLs are detected automatically. If the site uses a custom domain, set `data-github-owner`, `data-github-repo` and optionally `data-github-branch` on the `<body>` element in `index.html` once.
 

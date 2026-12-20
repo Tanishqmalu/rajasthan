@@ -379,17 +379,6 @@
     return photos.sort((a, b) => a.date.localeCompare(b.date) || a.filename.localeCompare(b.filename, undefined, { numeric: true }));
   };
 
-  const captionFromFilename = (filename) => {
-    const stem = filename.replace(/\.[^.]+$/, '');
-    const words = stem
-      .replace(/^\d{1,3}[\s._-]*/, '')
-      .replace(/[_-]+/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-    if (!words) return 'Trip memory';
-    return words.charAt(0).toUpperCase() + words.slice(1);
-  };
-
   const makeElement = (tag, className, text) => {
     const element = document.createElement(tag);
     if (className) element.className = className;
@@ -401,8 +390,8 @@
     const photo = tripPhotos[activePhotoIndex];
     if (!photo || !photoDialogImage || !photoDialogCaption || !photoDialogPosition) return;
     photoDialogImage.src = photo.src;
-    photoDialogImage.alt = `${photo.caption}, ${photo.day.place}`;
-    photoDialogCaption.textContent = `${photo.caption} · ${photo.day.label}`;
+    photoDialogImage.alt = `Trip photo ${photo.dayPhotoNumber}, ${photo.day.place}`;
+    photoDialogCaption.textContent = `Day ${Number(photo.day.number)} · ${photo.day.label} · ${photo.day.place}`;
     photoDialogPosition.textContent = `${activePhotoIndex + 1} / ${tripPhotos.length}`;
     const hasMultiplePhotos = tripPhotos.length > 1;
     if (photoDialogPrevious) photoDialogPrevious.hidden = !hasMultiplePhotos;
@@ -502,14 +491,14 @@
 
       const grid = makeElement('div', 'memory-grid');
       dayPhotos.forEach((photo, index) => {
-        const caption = captionFromFilename(photo.filename);
         const galleryIndex = tripPhotos.length;
-        const completePhoto = { ...photo, caption, day };
+        const dayPhotoNumber = index + 1;
+        const completePhoto = { ...photo, dayPhotoNumber, day };
         tripPhotos.push(completePhoto);
 
         const button = makeElement('button', 'memory-photo');
         button.type = 'button';
-        button.setAttribute('aria-label', `Open photo: ${caption}`);
+        button.setAttribute('aria-label', `Open Day ${Number(day.number)} photo ${dayPhotoNumber}`);
         if (dayPhotos.length === 1) button.classList.add('memory-photo-solo');
         else if (dayPhotos.length === 2) button.classList.add('memory-photo-pair');
         else if (index % 7 === 0) button.classList.add('memory-photo-wide');
@@ -517,12 +506,12 @@
 
         const image = makeElement('img');
         image.src = photo.src;
-        image.alt = `${caption}, ${day.place}`;
+        image.alt = `Trip photo ${dayPhotoNumber}, ${day.place}`;
         image.loading = 'lazy';
         image.decoding = 'async';
         image.addEventListener('error', () => button.classList.add('is-unavailable'), { once: true });
 
-        button.append(image, makeElement('span', 'memory-photo-caption', caption));
+        button.append(image);
         button.addEventListener('click', () => openPhotoDialog(galleryIndex));
         grid.append(button);
       });
